@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhananjay Singh — Software Engineer</title>
+<meta name="description" content="Dhananjay Singh — Senior Software Engineer at Continual Engine. M.Tech (Cyber Security), NIT Kurukshetra. GATE & UGC-NET JRF qualified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b14;
+    --bg-soft:#12121e;
+    --card:#171727;
+    --card-border:#26263c;
+    --text:#eef0f7;
+    --text-dim:#a3a7c2;
+    --text-faint:#6c7096;
+    --accent1:#7c5cff;
+    --accent2:#ff5ca8;
+    --accent3:#26d6c9;
+    --accent-grad: linear-gradient(120deg, var(--accent1), var(--accent2) 55%, var(--accent3));
+    --radius:16px;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* Background ambient glow */
+  .glow{
+    position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  }
+  .glow::before, .glow::after{
+    content:""; position:absolute; width:60vmax; height:60vmax; border-radius:50%;
+    filter:blur(120px); opacity:.28;
+  }
+  .glow::before{ background:var(--accent1); top:-20vmax; left:-15vmax; }
+  .glow::after{ background:var(--accent3); bottom:-25vmax; right:-15vmax; }
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(11,11,20,.72);
+    border-bottom:1px solid var(--card-border);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-weight:800; font-size:1.05rem; letter-spacing:.02em;
+    background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .navlinks{display:flex; gap:22px; list-style:none; margin:0; padding:0; flex-wrap:wrap;}
+  .navlinks a{
+    text-decoration:none; color:var(--text-dim); font-size:.92rem; font-weight:500;
+    transition:color .2s;
+  }
+  .navlinks a:hover{color:var(--text);}
+  .navtoggle{display:none;}
+
+  /* Hero */
+  .hero{
+    padding:96px 0 72px;
+    text-align:center;
+  }
+  .avatar-ring{
+    width:96px; height:96px; margin:0 auto 28px;
+    border-radius:50%;
+    background:var(--accent-grad);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; font-weight:800; color:#0b0b14;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    margin:0 0 10px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .hero .role{
+    font-size:clamp(1.05rem, 2.4vw, 1.35rem);
+    font-weight:600;
+    background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:18px;
+  }
+  .hero p.tagline{
+    max-width:640px; margin:0 auto 34px; color:var(--text-dim); font-size:1.05rem;
+  }
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:36px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 24px; border-radius:999px; font-weight:600; font-size:.95rem;
+    text-decoration:none; transition:transform .2s, box-shadow .2s;
+    border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--accent-grad); color:#0b0b14; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(124,92,255,.6); }
+  .btn-ghost{ background:transparent; border-color:var(--card-border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent1); transform:translateY(-2px); }
+
+  .social-row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .social-row a{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--card); border:1px solid var(--card-border);
+    transition:border-color .2s, transform .2s;
+  }
+  .social-row a:hover{ border-color:var(--accent2); transform:translateY(-3px); }
+  .social-row svg{width:19px; height:19px; fill:var(--text-dim);}
+  .social-row a:hover svg{fill:var(--text);}
+
+  /* Section shell */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:36px;}
+  .eyebrow{
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; font-weight:700;
+    color:var(--accent3); margin-bottom:8px; display:block;
+  }
+  h2{font-size:clamp(1.5rem,3.5vw,2rem); margin:0; font-weight:800; letter-spacing:-.01em;}
+  .lead{color:var(--text-dim); max-width:680px; margin-top:10px;}
+
+  /* About */
+  .about-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+    padding:32px; color:var(--text-dim);
+  }
+
+  /* Experience timeline */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--accent1), var(--accent3));
+    opacity:.4;
+  }
+  .job{position:relative; margin-bottom:38px;}
+  .job:last-child{margin-bottom:0;}
+  .job::before{
+    content:""; position:absolute; left:-28px; top:6px; width:14px; height:14px; border-radius:50%;
+    background:var(--accent-grad); box-shadow:0 0 0 4px var(--bg);
+  }
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px;}
+  .job-title{font-size:1.1rem; font-weight:700;}
+  .job-company{color:var(--accent3); font-weight:600;}
+  .job-meta{font-size:.85rem; color:var(--text-faint);}
+  .job ul{margin:10px 0 0; padding-left:20px; color:var(--text-dim);}
+  .job li{margin-bottom:6px;}
+  .project-block{margin-top:20px;}
+  .project-block:first-of-type{margin-top:16px;}
+  .project-title{font-weight:700; font-size:.98rem; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .project-title::before{content:"▹"; color:var(--accent2);}
+  .project-block ul{margin-top:8px;}
+
+  /* Grid cards (education / achievements) */
+  .grid{display:grid; gap:20px;}
+  .grid-2{grid-template-columns:repeat(auto-fit, minmax(260px,1fr));}
+  .grid-4{grid-template-columns:repeat(auto-fit, minmax(210px,1fr));}
+  .card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+    padding:24px; transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--accent1); transform:translateY(-3px);}
+  .card h3{margin:0 0 4px; font-size:1.05rem;}
+  .card .sub{color:var(--accent3); font-size:.88rem; font-weight:600; margin-bottom:10px;}
+  .card p{color:var(--text-dim); font-size:.92rem; margin:6px 0;}
+  .badge{
+    display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700;
+    background:rgba(124,92,255,.15); color:#c3b6ff; margin-top:10px;
+  }
+
+  .stat-card{text-align:center;}
+  .stat-num{
+    font-size:1.9rem; font-weight:800;
+    background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:4px;
+  }
+  .stat-label{font-size:.85rem; color:var(--text-dim); font-weight:600;}
+  .stat-sub{font-size:.78rem; color:var(--text-faint); margin-top:6px;}
+
+  /* Skills */
+  .skill-group{margin-bottom:22px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group h4{
+    margin:0 0 12px; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--text-faint); font-weight:700;
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    padding:8px 16px; border-radius:10px; font-size:.88rem; font-weight:600;
+    background:var(--bg-soft); border:1px solid var(--card-border);
+  }
+
+  /* Publications */
+  .pub{
+    background:var(--card); border:1px solid var(--card-border); border-radius:12px;
+    padding:18px 22px; margin-bottom:14px; font-size:.93rem; color:var(--text-dim);
+  }
+  .pub:last-child{margin-bottom:0;}
+  .pub .cite-num{color:var(--accent2); font-weight:700; margin-right:6px;}
+  .pub .venue{color:var(--accent3); font-style:italic;}
+  .pub a{color:var(--text); text-decoration:underline; text-decoration-color:var(--accent1); text-underline-offset:3px;}
+  .pub a:hover{color:var(--accent1);}
+
+  /* Contact / footer */
+  .contact-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+    padding:40px; text-align:center;
+  }
+  .contact-grid{
+    display:flex; gap:28px; justify-content:center; flex-wrap:wrap; margin-top:24px;
+  }
+  .contact-item{display:flex; align-items:center; gap:10px; color:var(--text-dim); font-size:.95rem;}
+  .contact-item svg{width:18px; height:18px; fill:var(--accent3); flex-shrink:0;}
+  footer{
+    text-align:center; padding:32px 0 48px; color:var(--text-faint); font-size:.85rem;
+  }
+
+  @media (max-width:640px){
+    .navlinks{display:none;}
+    .hero{padding:72px 0 56px;}
+    section{padding:48px 0;}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="brand mono">DS</a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="avatar-ring">DS</div>
+      <h1>Dhananjay Singh</h1>
+      <div class="role">Senior Software Engineer</div>
+      <p class="tagline">
+        Backend &amp; cloud infrastructure engineer building autoscaling systems, distributed job pipelines and
+        accessibility-remediation tech — M.Tech in Cyber Security from NIT Kurukshetra, GATE &amp; UGC-NET (JRF) qualified.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#experience">View experience</a>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/Dhananjay09" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58l-.01-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.08 1.84 2.83 1.31 3.52 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/dhananjay-singh1" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="https://www.hackerearth.com/@dhananjay71" target="_blank" rel="noopener" aria-label="HackerEarth">
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2zm0 2.24L19.5 8 12 11.76 4.5 8 12 4.24zM4 9.65l7 3.5v7.2l-7-3.5v-7.2zm9 10.7v-7.2l7-3.5v7.2l-7 3.5z"/></svg>
+        </a>
+        <a href="mailto:dhananjay32013208@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.67 2.67 4 3.5 4h17c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 5.4L19.8 6H4.2zM20 8.1l-7.43 5.16a1 1 0 0 1-1.14 0L4 8.1V18h16V8.1z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About</span>
+        <h2>Summary</h2>
+      </div>
+      <div class="about-card">
+        <p style="margin:0">
+          I'm a backend and cloud infrastructure engineer currently building autoscaling systems and
+          distributed job-processing pipelines for PDF accessibility remediation at
+          <strong>Continual Engine</strong>. Previously, I led trade-execution systems at
+          <strong>Appreciate Wealth</strong> and built ML-infrastructure and container-platform products at
+          <strong>E2E Networks</strong>. My academic background is in Computer Science, with an M.Tech
+          specializing in Cyber Security from NIT Kurukshetra, where my dissertation focused on DDoS attack
+          analysis and prevention. Alongside industry work, I've qualified GATE and UGC-NET (JRF &amp;
+          Assistant Professor eligibility), and I stay active in competitive programming on HackerEarth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Career</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="job">
+          <div class="job-head">
+            <div><span class="job-title">Senior Software Engineer</span> · <span class="job-company">Continual Engine</span></div>
+            <div class="job-meta">Sep 2025 — Present</div>
+          </div>
+
+          <div class="project-block">
+            <div class="project-title">PREP — Autoscaling Engine for PDF Accessibility Remediation</div>
+            <ul>
+              <li>Designed and built a custom autoscaling system for a Java microservice fleet integrated with Django, replacing static Azure VMSS scaling with a demand-aware controller that computes required instance count from real pending-job/page volume — scaling from 1 to N instances only when a genuine multi-file backlog exists, avoiding wasted cold-start capacity on small bursts.</li>
+              <li>Built the end-to-end deployment pipeline: a versioned Azure Shared Image Gallery golden image, with fresh VMSS instances automatically pulling the latest application code, fetching secrets/config from the orchestrator, and verifying the Java service jar at boot — enabling zero-touch, fleet-wide deploys via a single image-version bump.</li>
+              <li>Architected the cross-service job dispatch layer: a shared job queue (poll-and-claim sweepers for batch/file-level work, direct async dispatch for interactive/page-level work) with load-based request redirection from the orchestrator to the VMSS pool under local saturation, keeping both layers independently scalable.</li>
+              <li>Implemented self-healing job recovery: a stuck-job detector combining Celery task introspection with a Java-side Redis heartbeat signal to reliably distinguish genuinely hung jobs from slow-but-healthy ones across the distributed fleet, without false-positive failure storms.</li>
+              <li>Built full-stack observability for the pipeline: structured, traceable logging across the whole request lifecycle, an internal dashboard exposing real queue depth/wait time/processing time (avg + P95), and a cost model quantifying the autoscaler's savings versus static peak provisioning.</li>
+            </ul>
+          </div>
+
+          <div class="project-block">
+            <div class="project-title">ScanFlow — Multi-Tenant OCR Autoscaling Pipeline</div>
+            <ul>
+              <li>Designed and built a multi-tenant, autoscaling OCR pipeline on Azure VMSS that converts scanned PDFs into searchable PDFs using Tesseract, scaling the Java/OCR worker fleet elastically to absorb load spikes of any size without manual intervention.</li>
+              <li>Architected a page-level distributed work queue via RabbitMQ: the orchestrator splits each incoming scanned PDF into individual pages and pushes them to a centralized queue, letting work parallelize far more finely than file-level dispatch and letting any VMSS instance pick up any page from any tenant's file.</li>
+              <li>Built a self-terminating, ephemeral worker model: each VMSS instance pulls pages from the shared RabbitMQ queue, runs OCR independently, and shuts itself down once there's no more work — avoiding idle capacity and letting the fleet scale cleanly back down to zero between bursts.</li>
+              <li>Delivered true multi-tenant isolation at scale: a single shared worker fleet processes OCR jobs for multiple tenants concurrently off one centralized queue, with per-tenant routing/output handling built into the page-processing pipeline.</li>
+            </ul>
+          </div>
+
+          <div class="project-block">
+            <div class="project-title">PREP Platform Migration &amp; Legacy Decommission</div>
+            <ul>
+              <li>Led the end-to-end migration of all multi-tenant users and data from a legacy platform (prep-be) to a redesigned, modernized system, re-architecting and porting core business logic — accessibility checking, tagging, export pipelines, multi-tenant DB routing — while preserving every tenant's existing production behavior.</li>
+              <li>Ensured full backward compatibility during cutover by validating ported logic against real production data and traffic before switching tenants over, avoiding disruption to existing customer workflows.</li>
+              <li>Decommissioned the legacy infrastructure post-migration, eliminating redundant hosting/compute costs while giving every migrated user access to the new platform's upgraded features (autoscaling, improved performance, better observability) at no extra cost.</li>
+              <li>Delivered the migration as a net win on both fronts — lower infrastructure spend for the business, and a materially better product experience for users, from a single coordinated cutover.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div><span class="job-title">Senior Backend Developer</span> · <span class="job-company">Appreciate Wealth</span></div>
+            <div class="job-meta">Apr 2024 — Sep 2025 · New Delhi, India</div>
+          </div>
+          <ul>
+            <li>Led a 3-member team to design and implement an AWS Lambda-based trade execution system enabling Indian users to invest in US stocks via DriveWealth.</li>
+            <li>Integrated and optimized DriveWealth APIs for KYC verification and investment transactions.</li>
+            <li>Designed and maintained AWS Lambda functions and SQS queues for seamless, event-driven trade execution.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div><span class="job-title">Backend Developer</span> · <span class="job-company">E2E Networks Limited</span></div>
+            <div class="job-meta">Jun 2021 — Apr 2024 · New Delhi, India</div>
+          </div>
+          <ul>
+            <li>Implemented CI/CD pipelines with GitHub Actions to automate testing and deployments, reducing release cycle time.</li>
+            <li>Built a comprehensive SDK for the E2E TIR AI/ML product and mentored interns on containerization and ML deployment workflows.</li>
+            <li>Developed a fine-tuning pipeline for diverse ML models and a Kubeflow-based product for building and executing ML pipelines.</li>
+            <li>Used Kubeflow and KServe to stand up GPU-powered inference services for model deployment.</li>
+            <li>Set up an end-to-end container registry with Harbor, and integrated Stripe &amp; Razorpay for INR/USD payments.</li>
+            <li>Added lifecycle and object-versioning features to S3-compatible storage via MinIO.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div><span class="job-title">Frontend Developer</span> · <span class="job-company">Knowledge Ark Technologies</span></div>
+            <div class="job-meta">Jun 2020 — Jun 2021 · Bangalore, India</div>
+          </div>
+          <ul>
+            <li>Built a fully responsive authentication app from scratch using React.</li>
+            <li>Developed an Android app that explains handwritten concepts on paper using image-recognition technology.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div><span class="job-title">Intern</span> · <span class="job-company">Newton School Coding Boot Camp</span></div>
+            <div class="job-meta">Jan 2020 — Jun 2020 · Bangalore, India</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Academics</span>
+        <h2>Education</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>M.Tech, Computer Engineering — Cyber Security</h3>
+          <div class="sub">NIT Kurukshetra</div>
+          <p>2020 – 2022 · Haryana, India</p>
+          <p>Dissertation: <em>Analysis and Prevention of DDoS Attack</em></p>
+          <span class="badge">CGPA 7.51 / 10</span>
+        </div>
+        <div class="card">
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <div class="sub">IIIT Senapati</div>
+          <p>2016 – 2020 · Manipur, India</p>
+          <span class="badge">CGPA 7.18 / 10</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Recognition</span>
+        <h2>Exams &amp; Achievements</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card stat-card">
+          <div class="stat-num">99.56<span style="font-size:1rem">th</span></div>
+          <div class="stat-label">Percentile — UGC-NET</div>
+          <div class="stat-sub">Qualified for JRF &amp; Assistant Professor · CS &amp; Applications</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num">449</div>
+          <div class="stat-label">GATE 2020 Score</div>
+          <div class="stat-sub">AIR 6246 · Computer Science &amp; IT</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num">E-II</div>
+          <div class="stat-label">Research Staff, BEL</div>
+          <div class="stat-sub">Selected 2022 · Central Research Laboratory</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num">#37</div>
+          <div class="stat-label">HackerEarth Rank</div>
+          <div class="stat-sub">2022 · also #10 Math, #36 DSA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Toolbox</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="grid-2" style="display:grid; gap:28px;">
+        <div>
+          <div class="skill-group">
+            <h4>Languages</h4>
+            <div class="pill-row">
+              <span class="pill">Python (Django)</span><span class="pill">Java</span><span class="pill">JavaScript</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Frameworks</h4>
+            <div class="pill-row">
+              <span class="pill">Django REST</span><span class="pill">React</span><span class="pill">Spring Boot</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Mobile</h4>
+            <div class="pill-row"><span class="pill">Android Studio (Java)</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group">
+            <h4>Databases</h4>
+            <div class="pill-row">
+              <span class="pill">MySQL</span><span class="pill">MongoDB</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Cloud &amp; DevOps</h4>
+            <div class="pill-row">
+              <span class="pill">Azure (VMSS)</span><span class="pill">Docker</span><span class="pill">Kubernetes (kubectl)</span><span class="pill">Kubeflow</span>
+              <span class="pill">KServe</span><span class="pill">AWS Lambda / SQS</span><span class="pill">RabbitMQ</span><span class="pill">Celery</span>
+              <span class="pill">Redis</span><span class="pill">S3 (MinIO)</span><span class="pill">OpenNebula</span><span class="pill">GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Research</span>
+        <h2>Publications</h2>
+      </div>
+      <div class="pub">
+        <span class="cite-num">[1]</span>D. Singh and V. Verma, "Captcha Improvement Using Timebound," <span class="venue">ICRAAI</span>, 2022.
+      </div>
+      <div class="pub">
+        <span class="cite-num">[2]</span>R. G. Singh, D. Nongmeikapam, et al., "Evaluating Classifiers for Emotion Signal on the DEAP Dataset," <span class="venue">ICMLDS</span>, 2018.
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-card">
+        <p style="color:var(--text-dim); margin:0 0 8px;">Open to backend, platform and infrastructure roles — feel free to reach out.</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.67 2.67 4 3.5 4h17c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 5.4L19.8 6H4.2zM20 8.1l-7.43 5.16a1 1 0 0 1-1.14 0L4 8.1V18h16V8.1z"/></svg>
+            <a href="mailto:dhananjay32013208@gmail.com">dhananjay32013208@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+            <a href="tel:+918765611088">+91 87656 11088</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">© <span id="year"></span> Dhananjay Singh — built with plain HTML/CSS/JS</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
