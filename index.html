@@ -78,11 +78,14 @@
     text-align:center;
   }
   .avatar-ring{
-    width:96px; height:96px; margin:0 auto 28px;
+    width:128px; height:128px; margin:0 auto 28px;
     border-radius:50%;
     background:var(--accent-grad);
-    display:flex; align-items:center; justify-content:center;
-    font-size:2rem; font-weight:800; color:#0b0b14;
+    padding:4px;
+    overflow:hidden;
+  }
+  .avatar-ring img{
+    width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;
   }
   .hero h1{
     font-size:clamp(2.2rem, 6vw, 3.6rem);
@@ -255,7 +258,7 @@
 <main>
   <section class="hero" id="top">
     <div class="wrap">
-      <div class="avatar-ring">DS</div>
+      <div class="avatar-ring"><img src="profile.jpg" alt="Dhananjay Singh"></div>
       <h1>Dhananjay Singh</h1>
       <div class="role">Senior Software Engineer</div>
       <p class="tagline">
