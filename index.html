@@ -10,16 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b14;
-    --bg-soft:#12121e;
-    --card:#171727;
-    --card-border:#26263c;
-    --text:#eef0f7;
-    --text-dim:#a3a7c2;
-    --text-faint:#6c7096;
-    --accent1:#7c5cff;
-    --accent2:#ff5ca8;
-    --accent3:#26d6c9;
+    --bg:#f8f8fc;
+    --bg-soft:#eef0f7;
+    --card:#ffffff;
+    --card-border:#e3e5f0;
+    --text:#1b1c2e;
+    --text-dim:#565a72;
+    --text-faint:#767a92;
+    --accent1:#6d47f5;
+    --accent2:#d93e8c;
+    --accent3:#0b9b92;
     --accent-grad: linear-gradient(120deg, var(--accent1), var(--accent2) 55%, var(--accent3));
     --radius:16px;
     --maxw:1000px;
@@ -44,7 +44,7 @@
   }
   .glow::before, .glow::after{
     content:""; position:absolute; width:60vmax; height:60vmax; border-radius:50%;
-    filter:blur(120px); opacity:.28;
+    filter:blur(120px); opacity:.10;
   }
   .glow::before{ background:var(--accent1); top:-20vmax; left:-15vmax; }
   .glow::after{ background:var(--accent3); bottom:-25vmax; right:-15vmax; }
@@ -53,7 +53,7 @@
   header{
     position:sticky; top:0; z-index:50;
     backdrop-filter:blur(14px);
-    background:rgba(11,11,20,.72);
+    background:rgba(248,248,252,.78);
     border-bottom:1px solid var(--card-border);
   }
   nav{
@@ -109,7 +109,7 @@
     text-decoration:none; transition:transform .2s, box-shadow .2s;
     border:1px solid transparent;
   }
-  .btn-primary{ background:var(--accent-grad); color:#0b0b14; }
+  .btn-primary{ background:var(--accent-grad); color:#ffffff; }
   .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(124,92,255,.6); }
   .btn-ghost{ background:transparent; border-color:var(--card-border); color:var(--text); }
   .btn-ghost:hover{ border-color:var(--accent1); transform:translateY(-2px); }
@@ -146,7 +146,7 @@
   .timeline::before{
     content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
     background:linear-gradient(var(--accent1), var(--accent3));
-    opacity:.4;
+    opacity:.5;
   }
   .job{position:relative; margin-bottom:38px;}
   .job:last-child{margin-bottom:0;}
@@ -180,7 +180,7 @@
   .card p{color:var(--text-dim); font-size:.92rem; margin:6px 0;}
   .badge{
     display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700;
-    background:rgba(124,92,255,.15); color:#c3b6ff; margin-top:10px;
+    background:rgba(109,71,245,.12); color:#5a35d6; margin-top:10px;
   }
 
   .stat-card{text-align:center;}
